@@ -894,3 +894,34 @@
         animation: none
     }
 }
+
+/* bagan organisasi: petunjuk geser hanya di HP/tablet, pengantar lebih jelas */
+.org-hint {
+    display: none
+}
+
+@media (max-width:900px),
+(hover:none) and (pointer:coarse) {
+    .org-hint {
+        display: block
+    }
+}
+
+.org-intro {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    max-width: 860px;
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    border-left: 4px solid #0B63CE;
+    border-radius: 0 14px 14px 0;
+    background: rgba(239, 246, 255, .85);
+    font-size: .98rem;
+    line-height: 1.8;
+    color: #2b3f5a
+}
+
+.org-intro strong {
+    color: #0A2647
+}
