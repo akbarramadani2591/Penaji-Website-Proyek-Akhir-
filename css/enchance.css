@@ -925,3 +925,67 @@
 .org-intro strong {
     color: #0A2647
 }
+
+/* ===== Rata kanan-kiri (justify) =====
+   Tempel di PALING BAWAH css/enchance.css agar menimpa aturan lain. */
+
+/* Hero */
+.hero .lead,
+
+/* Judul section + deskripsi (Proker, Galeri, Aspirasi, Tentang HMJTI) */
+.sh p,
+
+/* Alur penyampaian aspirasi */
+.steps p,
+
+/* Visi & Misi */
+.vcard p,
+.misi li,
+.vm-visi p,
+.vm-m p,
+
+/* Pengantar struktur organisasi */
+.org-hint,
+.org-intro,
+
+/* CTA banner */
+.cta-glass-box p,
+
+/* Footer */
+.footer-brand p,
+.footer-contact > p,
+
+/* Deskripsi kartu & highlight */
+.hl-d,
+.qk small,
+.faq p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* Teks yang memang harus tetap di tengah / rata kiri */
+.qk-head p,
+.hl-foot,
+.footer-bottom,
+.cta-glass-box h2 {
+    text-align: center;
+    hyphens: none;
+}
+
+/* Di layar sempit, justify bisa membuat spasi renggang: kembalikan ke rata kiri */
+@media (max-width: 380px) {
+    .hero .lead,
+    .sh p,
+    .steps p,
+    .misi li,
+    .vm-m p,
+    .org-hint,
+    .org-intro,
+    .cta-glass-box p,
+    .footer-brand p,
+    .footer-contact > p {
+        text-align: left;
+    }
+}
