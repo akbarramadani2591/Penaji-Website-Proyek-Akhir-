@@ -750,20 +750,16 @@
     color: #f1f7ff
 }
 
-.vm-motto {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px
-}
-
-.vm-motto span {
-    padding: 8px 16px;
-    border-radius: 12px;
-    background: rgba(56, 189, 248, .18);
-    border: 1px solid rgba(56, 189, 248, .4);
-    color: #d8efff;
-    font-weight: 700;
-    font-size: .86rem
+.vm-visi .vm-motto {
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: left;
+    color: #bfdcff;
 }
 
 .vm-mh {
@@ -911,7 +907,7 @@
     display: block !important;
     opacity: 1 !important;
     transform: none !important;
-    max-width: 860px;
+    max-width: none;
     margin: 0 0 16px;
     padding: 14px 18px;
     border-left: 4px solid #0B63CE;
@@ -974,6 +970,20 @@
     hyphens: none;
 }
 
+/* detail proker: rata kanan-kiri */
+.pc-txt {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+@media (max-width: 380px) {
+    .pc-txt {
+        text-align: left;
+    }
+}
+
 /* Di layar sempit, justify bisa membuat spasi renggang: kembalikan ke rata kiri */
 @media (max-width: 380px) {
     .hero .lead,
@@ -987,5 +997,342 @@
     .footer-brand p,
     .footer-contact > p {
         text-align: left;
+    }
+}
+
+/* CTA banner: paragraf di tengah */
+.cta-banner-section .cta-glass-box p {
+    text-align: center;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+
+/* proker: satu baris, geser ke samping */
+#prokerGrid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 10px 4px 24px;
+}
+
+#prokerGrid::-webkit-scrollbar {
+    display: none;
+}
+
+#prokerGrid > * {
+    flex: 0 0 calc((100% - 40px) / 3);
+    scroll-snap-align: start;
+}
+
+#prokerGrid > .empty {
+    flex-basis: 100%;
+}
+
+@media (max-width: 900px) {
+    #prokerGrid > * {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+}
+
+@media (max-width: 640px) {
+    #prokerGrid > * {
+        flex-basis: 85%;
+    }
+}
+
+/* FAQ: dua kolom */
+.faq-layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.faq-layout .faq {
+    max-width: none;
+    align-content: start;
+}
+
+.faq-help {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    border-radius: 24px;
+    color: #e8f2ff;
+    background: linear-gradient(145deg, #0A2647, #0B63CE);
+    box-shadow: 0 20px 44px rgba(10, 38, 71, .22);
+}
+
+.faq-help-ic {
+    font-size: 2.6rem;
+}
+
+.faq-help h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.faq-help p {
+    margin: 0 0 8px;
+    padding: 0;
+    line-height: 1.7;
+    color: #cfe3fb;
+}
+
+.faq-help-link {
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.faq-help-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .faq-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ikon email & Instagram di kartu bantuan */
+.faq-help-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.faq-help-link svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: currentColor;
+}
+
+.faq-help-link svg.st {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ikon satu warna */
+.qk-ic {
+    color: #0B63CE;
+}
+
+.qk-ic .ikon {
+    width: 28px;
+    height: 28px;
+}
+
+.qk:hover .qk-ic,
+.qk:focus-visible .qk-ic {
+    color: #fff;
+}
+
+.trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trust .ikon {
+    width: 18px;
+    height: 18px;
+    color: #0B63CE;
+}
+
+/* ikon Visi & Misi */
+.vm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vm-tag .ikon {
+    width: 18px;
+    height: 18px;
+}
+
+.vm-ic {
+    color: #0B63CE;
+}
+
+.vm-ic .ikon {
+    width: 28px;
+    height: 28px;
+}
+
+/* aspirasi: deskripsi selebar halaman */
+#aspirasi .sh {
+    max-width: none;
+}
+
+#aspirasi .sh p + p {
+    margin-top: 12px;
+}
+
+/* kategori: keterangan saja, tanpa hover */
+#aspirasi .chips span,
+#aspirasi .chips span:hover {
+    transform: none !important;
+    transition: none !important;
+    cursor: default;
+    background: transparent !important;
+    border: 1px solid var(--line);
+    color: #27415f;
+}
+
+/* kartu tips mengisi ruang kosong */
+#aspirasi .asp-grid {
+    align-items: stretch;
+}
+
+#aspirasi .asp-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tips-card {
+    flex: 1;
+}
+
+.tips-list {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--mut);
+}
+
+.tips-list strong {
+    color: #0A2647;
+}
+
+.tips-contoh {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-left: 4px solid #0B63CE;
+    border-radius: 0 12px 12px 0;
+    background: #EFF6FF;
+    font-size: .9rem;
+    line-height: 1.7;
+    color: #2b3f5a;
+}
+
+/* textarea mengisi sisa tinggi formulir */
+#aspirasi .form-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#aspirasiForm {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#aspirasiForm .form-group:has(textarea) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#textareaAspirasi {
+    flex: 1;
+    min-height: 220px;
+    resize: vertical;
+}
+
+/* paragraf visi di tengah: jarak kiri dan kanan sama */
+.vm-visi p:not(.vm-motto) {
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* garis dan slogan ikut sejajar dengan paragraf */
+.vm-visi p.vm-motto {
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* proker: ringkasan polos, sejajar dengan deskripsi */
+.proker-head {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: end;      /* bagian bawah sejajar dengan deskripsi */
+    margin-bottom: 28px;
+}
+
+.proker-head .sh {
+    margin-bottom: 0;
+}
+
+.proker-stat {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    color: var(--mut);
+}
+
+.ps-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ps-total b {
+    font: 800 2.4rem/1 'Bricolage Grotesque', sans-serif;
+    color: #0B63CE;
+}
+
+.ps-total span {
+    margin-top: 4px;
+    font-size: .8rem;
+}
+
+.proker-stat ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    min-width: 180px;
+    border-left: 2px solid var(--line);
+}
+
+.proker-stat li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.proker-stat li b {
+    color: #0A2647;
+}
+
+@media (max-width: 900px) {
+    .proker-head {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .proker-stat {
+        justify-content: flex-start;
     }
 }
