@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="hl-body"><span class="hl-chips"><em>${dept}</em><em class="alt">${tag}</em></span><strong>${t}</strong><span class="hl-d">${d}</span></span>
         <span class="hl-arr" aria-hidden="true">→</span>`;
     });
-    hl.insertAdjacentHTML("beforeend", `<p class="hl-foot">Klik untuk melihat seluruh program kerja tiap departemen.</p>`);
+    hl.insertAdjacentHTML("beforeend", `<p class="hl-foot">Geser ke bawah untuk melihat seluruh program kerja tiap departemen.</p>`);
   }
 
   // Tombol Reset formulir + dialog konfirmasi
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
     vm.className = "vm2";
     vm.innerHTML = `<div class="vm-visi"><span class="vm-q" aria-hidden="true">“</span>
         <span class="vm-tag">🎯 Visi</span><p>${visi}</p>
-        <p class="vm-motto">“Bersinergi dari Hati, Berdedikasi untuk TI”</p></div>
+        <div class="vm-motto"><span>Bersinergi Dari Hati</span><span>Berdedikasi untuk TI</span></div></div>
       <div class="vm-mh"><h3>Misi Kami</h3><i></i></div>
       <div class="vm-mg">${misi.map((t, n) => `<article class="vm-m"><span class="vm-n">0${n + 1}</span><span class="vm-ic">${(mt[n] || ["✨"])[0]}</span><h4>${(mt[n] || ["", "Misi " + (n + 1)])[1].replace("&", "&amp;")}</h4><p>${t}</p></article>`).join("")}</div>`;
     reveal($(".vm-visi", vm)); reveal($(".vm-mh", vm));
@@ -173,169 +173,4 @@ document.addEventListener("DOMContentLoaded", () => {
     $$("p, div, span, small", pf).filter((el) => !el.children.length && el.textContent.trim() === HINT)
       .forEach((h, i) => { if (i) h.remove(); else h.classList.add("org-hint"); });
   }
-});
-
-/* Proker: slider otomatis + tombol */
-document.addEventListener("DOMContentLoaded", () => {
-  const grid = document.querySelector("#prokerGrid");
-  if (!grid) return;
-
-  const arrow = (points) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="${points}"/></svg>`;
-  const ctl = document.createElement("div");
-  ctl.className = "car-ctl";
-  ctl.innerHTML = `<button type="button" class="car-btn" aria-label="Proker sebelumnya">${arrow("15 18 9 12 15 6")}</button>
-    <button type="button" class="car-btn" aria-label="Proker berikutnya">${arrow("9 18 15 12 9 6")}</button>`;
-  grid.after(ctl);
-
-  const geser = (arah) => {
-    const kartu = grid.firstElementChild;
-    if (!kartu) return;
-    const jarak = kartu.offsetWidth + 20; // 20 = jarak antarkartu
-    const maks = grid.scrollWidth - grid.clientWidth;
-    let tujuan = grid.scrollLeft + arah * jarak;
-    if (arah > 0 && grid.scrollLeft >= maks - 5) tujuan = 0;   // dari akhir ke awal
-    if (arah < 0 && grid.scrollLeft <= 5) tujuan = maks;       // dari awal ke akhir
-    grid.scrollTo({ left: tujuan, behavior: "smooth" });
-  };
-
-  const [prev, next] = ctl.querySelectorAll("button");
-  prev.addEventListener("click", () => geser(-1));
-  next.addEventListener("click", () => geser(1));
-
-  // geser otomatis tiap 3,5 detik, berhenti saat kartu disorot atau disentuh
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let jeda = false, terlihat = false;
-    [grid, ctl].forEach((el) => {
-      ["mouseenter", "focusin", "touchstart"].forEach((ev) => el.addEventListener(ev, () => (jeda = true), { passive: true }));
-      ["mouseleave", "focusout", "touchend"].forEach((ev) => el.addEventListener(ev, () => (jeda = false)));
-    });
-    new IntersectionObserver(([e]) => (terlihat = e.isIntersecting)).observe(grid);
-    setInterval(() => { if (!jeda && terlihat) geser(1); }, 3500);
-  }
-
-  // kembali ke awal saat filter departemen diganti
-  new MutationObserver(() => (grid.scrollLeft = 0)).observe(grid, { childList: true });
-});
-
-/* FAQ: kartu bantuan di kolom kanan */
-document.addEventListener("DOMContentLoaded", () => {
-  const faq = document.querySelector("#faq .faq");
-  if (!faq) return;
-
-  const wrap = document.createElement("div");
-  wrap.className = "faq-layout";
-  faq.before(wrap);
-
-  const bantuan = document.createElement("aside");
-  bantuan.className = "faq-help";
-  bantuan.innerHTML = `<span class="faq-help-ic" aria-hidden="true">💬</span>
-    <h3>Masih punya pertanyaan?</h3>
-    <p>Sampaikan lewat formulir aspirasi atau hubungi pengurus HMJTI melalui kanal resmi.</p>
-    <a class="btn btn-white btn-block" href="#aspirasi">Tulis Aspirasi</a>
-    <a class="faq-help-link" href="mailto:hmjti@polije.ac.id">✉️ hmjti@polije.ac.id</a>
-    <a class="faq-help-link" href="https://www.instagram.com/hmjti_polije" target="_blank" rel="noopener noreferrer">📷 @hmjti_polije</a>`;
-
-  wrap.append(faq, bantuan);
-});
-
-/* Kartu bantuan FAQ: pakai ikon dari footer */
-document.addEventListener("DOMContentLoaded", () => {
-  const links = document.querySelectorAll(".faq-help-link");
-  const ikon = [".kn-ml svg", ".kn-ig svg"]; // urutan: email, Instagram
-
-  links.forEach((link, i) => {
-    const asal = document.querySelector(ikon[i]);
-    if (!asal) return;
-    const teks = i === 0 ? "hmjti@polije.ac.id" : "@hmjti_polije";
-    link.textContent = teks;          // menghapus emoji lama
-    link.prepend(asal.cloneNode(true));
-  });
-});
-
-/* Mulai Aspirasi: emoji diganti ikon garis satu warna */
-document.addEventListener("DOMContentLoaded", () => {
-  const svg = (isi) => `<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isi}</svg>`;
-
-  // urutan: Saran, Kritik, Usulan Program Kerja, Lainnya
-  const kartu = [
-    '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
-    '<path d="M3 11l18-6v14L3 13z"/><path d="M7 14v4a2 2 0 0 0 4 0v-2.7"/>',
-    '<path d="M12 15l-3-3c1-5 5-9 12-9 0 7-4 11-9 12z"/><path d="M9 12H4l3-4h4M12 15v5l4-3v-4M5 16l-2 5 5-2"/>',
-    '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  ];
-  document.querySelectorAll("#mulai .qk-ic").forEach((el, i) => {
-    if (kartu[i]) el.innerHTML = svg(kartu[i]);
-  });
-
-  // urutan: Bisa anonim, WhatsApp, Dibaca pengurus
-  const info = [
-    '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    '<path d="M13 2L4 14h7l-1 8 10-12h-7z"/>',
-    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-  ];
-  document.querySelectorAll("#mulai .trust li").forEach((li, i) => {
-    if (!info[i]) return;
-    li.textContent = li.textContent.replace(/^[^A-Za-z]+/, ""); // buang emoji lama
-    li.insertAdjacentHTML("afterbegin", svg(info[i]));
-  });
-});
-
-/* Visi & Misi: emoji diganti ikon garis satu warna */
-document.addEventListener("DOMContentLoaded", () => {
-  const svg = (isi) => `<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isi}</svg>`;
-
-  // Visi: ikon target
-  const visi = document.querySelector("#profil .vm-tag");
-  if (visi) {
-    visi.innerHTML = svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>') + "Visi";
-  }
-
-  // Misi: topi wisuda, kolaborasi (orang), tunas
-  const misi = [
-    '<path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
-    '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8M22 21v-2a5 5 0 0 0-3-4.6"/>',
-    '<path d="M12 21v-9M5 21h14"/><path d="M12 12C12 8 9 6 4 6c0 4 3 6 8 6zM12 12c0-5 3-8 8-8 0 5-3 8-8 8z"/>',
-  ];
-  document.querySelectorAll("#profil .vm-ic").forEach((el, i) => {
-    if (misi[i]) el.innerHTML = svg(misi[i]);
-  });
-});
-
-/* Aspirasi: kartu tips di bawah kategori */
-document.addEventListener("DOMContentLoaded", () => {
-  const side = document.querySelector("#aspirasi .asp-side");
-  if (!side || side.querySelector(".tips-card")) return; // cegah kartu ganda
-
-  side.insertAdjacentHTML("beforeend", `
-    <div class="card tips-card">
-      <h3>Tips menulis aspirasi</h3>
-      <ul class="tips-list">
-        <li><strong>Jelas:</strong> sebutkan masalah, tempat, dan waktunya.</li>
-        <li><strong>Sopan:</strong> kritik masalahnya, bukan orangnya.</li>
-        <li><strong>Solutif:</strong> sertakan usulan penyelesaian.</li>
-      </ul>
-      <p class="tips-contoh"><b>Contoh:</b> "Informasi kegiatan sering terlambat. Mohon diumumkan di Instagram paling lambat seminggu sebelumnya."</p>
-    </div>`);
-});
-
-/* Proker: kartu ringkasan di kanan judul */
-window.addEventListener("load", () => {
-  const judul = document.querySelector("#proker .sh");
-  const kategori = [...document.querySelectorAll("#prokerGrid .pc-cat")].map((el) => el.textContent.trim());
-  if (!judul || !kategori.length) return;
-
-  const jumlah = {};
-  kategori.forEach((k) => (jumlah[k] = (jumlah[k] || 0) + 1));
-
-  const wrap = document.createElement("div");
-  wrap.className = "proker-head";
-  judul.before(wrap);
-
-  const ringkas = document.createElement("aside");
-  ringkas.className = "proker-stat";
-  ringkas.innerHTML = `
-    <div class="ps-total"><b>${kategori.length}</b><span>Program kerja</span></div>
-    <ul>${Object.entries(jumlah).map(([nama, n]) => `<li><span>${nama}</span><b>${n}</b></li>`).join("")}</ul>`;
-
-  wrap.append(judul, ringkas);
 });
